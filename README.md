@@ -86,3 +86,4 @@ Bundle de Claude Design en `design/time-out-1/` (extraído de `https://api.anthr
 - **F3 — NFC**: NfcReader, foreground dispatch, IntentFilter de tag, registro de primera tarjeta, recovery flow.
 - **F4 — UI**: tema Material 3 según diseño, navegación, todas las pantallas conectadas.
 - **F5 — Release**: signing, Play Console submission, Data Safety form.
+# timeOut.android
