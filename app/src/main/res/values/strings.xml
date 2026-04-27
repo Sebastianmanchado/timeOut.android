@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Time Out</string>
+    <string name="accessibility_service_label">Time Out — Bloqueo de apps</string>
+    <string name="accessibility_service_summary">Detecta qué app está en uso para aplicar tus modos de bloqueo.</string>
+    <string name="accessibility_service_description">Time Out usa este servicio únicamente para detectar qué aplicación está en primer plano y aplicar los bloqueos que vos configuraste. No envía datos a servidores externos. Podés desactivarlo en cualquier momento desde Ajustes &gt; Accesibilidad.</string>
+
+    <string name="foreground_service_channel_name">Time Out activo</string>
+    <string name="foreground_service_channel_description">Notificación persistente mientras hay un modo activo.</string>
+    <string name="foreground_service_notification_title">Time Out activo</string>
+    <string name="foreground_service_notification_text">Hay un modo de bloqueo en ejecución.</string>
+</resources>

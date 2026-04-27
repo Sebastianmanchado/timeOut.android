@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>TIME OUT — Stats</title>
+  <meta name="viewport" content="width=1200"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    html, body { margin: 0; padding: 0; background: #f0eee9; }
+    body { font-family: 'Geist', -apple-system, system-ui, sans-serif; }
+  </style>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="tokens.jsx"></script>
+  <script type="text/babel" src="home.jsx"></script>
+  <script type="text/babel" src="modes.jsx"></script>
+  <script type="text/babel" src="stats.jsx"></script>
+
+  <script type="text/babel">
+    function App() {
+      return (
+        <DesignCanvas>
+          <div style={{ padding: '0 60px 60px', maxWidth: 900 }}>
+            <div style={{
+              fontFamily: "'Geist', system-ui", fontSize: 11, fontWeight: 500,
+              letterSpacing: 3, textTransform: 'uppercase',
+              color: 'rgba(60,50,40,0.6)', marginBottom: 8,
+            }}>Time · Out — Entrega 3 · Pantalla Stats</div>
+            <div style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: 52, lineHeight: 1.05, letterSpacing: -1,
+              color: '#1B1815', fontStyle: 'italic', marginBottom: 16,
+            }}>Tiempo recuperado,<br/>en números.</div>
+            <div style={{
+              fontFamily: "'Geist', system-ui", fontSize: 14, lineHeight: 1.6,
+              color: 'rgba(60,50,40,0.75)', maxWidth: 640,
+            }}>
+              Stats es donde el producto muestra su valor. Tres direcciones —
+              editorial sobria, revista semanal, dashboard denso — sobre la
+              misma data de una semana de ejemplo (15h 30m bloqueadas, racha
+              de 12 días).
+            </div>
+          </div>
+
+          <DCSection
+            title="V1 — Editorial"
+            subtitle="Un número hero serif y un bar chart semanal. Top modos abajo. La más sobria."
+          >
+            <DCArtboard label="V1 · Light" width={390} height={844} style={{ borderRadius: 52 }}>
+              <StatsV1 t={TOKENS.light} dark={false} />
+            </DCArtboard>
+            <DCArtboard label="V1 · Dark" width={390} height={844} style={{ borderRadius: 52 }}>
+              <StatsV1 t={TOKENS.dark} dark={true} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            title="V2 — Journal"
+            subtitle="Racha como hero, semana como barras horizontales, cierre con una 'nota' editorial."
+          >
+            <DCArtboard label="V2 · Light" width={390} height={844} style={{ borderRadius: 52 }}>
+              <StatsV2 t={TOKENS.light} dark={false} />
+            </DCArtboard>
+            <DCArtboard label="V2 · Dark" width={390} height={844} style={{ borderRadius: 52 }}>
+              <StatsV2 t={TOKENS.dark} dark={true} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            title="V3 — Dashboard"
+            subtitle="4 métricas arriba, área chart, top apps con tiempo ahorrado. Más densa y funcional."
+          >
+            <DCArtboard label="V3 · Light" width={390} height={844} style={{ borderRadius: 52 }}>
+              <StatsV3 t={TOKENS.light} dark={false} />
+            </DCArtboard>
+            <DCArtboard label="V3 · Dark" width={390} height={844} style={{ borderRadius: 52 }}>
+              <StatsV3 t={TOKENS.dark} dark={true} />
+            </DCArtboard>
+          </DCSection>
+
+          <div style={{ padding: '0 60px 80px', maxWidth: 820 }}>
+            <div style={{
+              fontFamily: "'Geist', system-ui", fontSize: 11, fontWeight: 500,
+              letterSpacing: 3, textTransform: 'uppercase',
+              color: 'rgba(60,50,40,0.6)', marginBottom: 8,
+            }}>Cómo elegir</div>
+            <div style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: 28, fontStyle: 'italic', color: '#1B1815', marginBottom: 14,
+            }}>Qué hace cada una distinta.</div>
+            <ul style={{
+              fontFamily: "'Geist', system-ui", fontSize: 13.5, lineHeight: 1.7,
+              color: '#3a332c', paddingLeft: 18, margin: 0, maxWidth: 680,
+            }}>
+              <li><b>V1 · Editorial.</b> La más "app de productividad premium". Número gigante, gráfico familiar, sin ruido. Arriesga poco.</li>
+              <li><b>V2 · Journal.</b> Apuesta emocional: la racha es lo primero, la "nota" al final convierte la pantalla en algo que querés abrir. Ideal si Stats es algo que se revisa semanalmente, no diario.</li>
+              <li><b>V3 · Dashboard.</b> Para power-users que quieren ver múltiples métricas a la vez (tags NFC, frenos, sesiones). Toggle de período (Día/Semana/Mes/Año) incluido. Menos poético, más funcional.</li>
+            </ul>
+          </div>
+        </DesignCanvas>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

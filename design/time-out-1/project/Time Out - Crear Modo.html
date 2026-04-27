@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>TIME OUT — Crear Modo</title>
+  <meta name="viewport" content="width=1200"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    html, body { margin: 0; padding: 0; background: #f0eee9; }
+    body { font-family: 'Geist', -apple-system, system-ui, sans-serif; }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="tokens.jsx"></script>
+  <script type="text/babel" src="home.jsx"></script>
+  <script type="text/babel" src="modes.jsx"></script>
+  <script type="text/babel" src="create-mode.jsx"></script>
+
+  <script type="text/babel">
+    function App() {
+      return (
+        <DesignCanvas>
+          <div style={{ padding: '0 60px 60px', maxWidth: 900 }}>
+            <div style={{
+              fontFamily: "'Geist', system-ui", fontSize: 11, fontWeight: 500,
+              letterSpacing: 3, textTransform: 'uppercase',
+              color: 'rgba(60,50,40,0.6)', marginBottom: 8,
+            }}>Time · Out — Entrega 5 · Crear modo</div>
+            <div style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: 52, lineHeight: 1.05, letterSpacing: -1,
+              color: '#1B1815', fontStyle: 'italic', marginBottom: 16,
+            }}>Armar un modo,<br/>en una pantalla.</div>
+            <div style={{
+              fontFamily: "'Geist', system-ui", fontSize: 14, lineHeight: 1.6,
+              color: 'rgba(60,50,40,0.75)', maxWidth: 640,
+            }}>
+              Todo lo pedido: emoji + nombre, tipo de bloqueo (tiempo / total / calendario),
+              row que abre el picker del SO para apps, toggles de apuestas y adulto, y
+              steppers − N + para cantidad y duración de breaks (5–10 min). Tres formatos:
+              form largo editorial, bottom-sheet compacta y wizard.
+            </div>
+          </div>
+
+          <DCSection
+            title="V1 — Form editorial largo"
+            subtitle="Hero de identidad arriba (emoji tappable + nombre serif con caret), secciones numeradas 01–04. La más completa."
+          >
+            <DCArtboard label="V1 · Light · Total" width={390} height={844} style={{ borderRadius: 52 }}>
+              <CreateModeV1 t={TOKENS.light} dark={false} type="total" />
+            </DCArtboard>
+            <DCArtboard label="V1 · Dark · Total" width={390} height={844} style={{ borderRadius: 52 }}>
+              <CreateModeV1 t={TOKENS.dark} dark={true} type="total" />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            title="V2 — Bottom sheet"
+            subtitle="Sobre el listado de Modos difuminado. Más rápida de llenar, pero escala peor si agregamos campos."
+          >
+            <DCArtboard label="V2 · Light" width={390} height={844} style={{ borderRadius: 52 }}>
+              <CreateModeV2 t={TOKENS.light} dark={false} />
+            </DCArtboard>
+            <DCArtboard label="V2 · Dark" width={390} height={844} style={{ borderRadius: 52 }}>
+              <CreateModeV2 t={TOKENS.dark} dark={true} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            title="V3 — Wizard paso 1/2"
+            subtitle="Separa identidad (paso 1) de configuración (paso 2). Picker de emoji inline, progress arriba."
+          >
+            <DCArtboard label="V3 · Light · Paso 1" width={390} height={844} style={{ borderRadius: 52 }}>
+              <CreateModeV3 t={TOKENS.light} dark={false} />
+            </DCArtboard>
+            <DCArtboard label="V3 · Dark · Paso 1" width={390} height={844} style={{ borderRadius: 52 }}>
+              <CreateModeV3 t={TOKENS.dark} dark={true} />
+            </DCArtboard>
+          </DCSection>
+
+          <div style={{ padding: '0 60px 80px', maxWidth: 820 }}>
+            <div style={{
+              fontFamily: "'Geist', system-ui", fontSize: 11, fontWeight: 500,
+              letterSpacing: 3, textTransform: 'uppercase',
+              color: 'rgba(60,50,40,0.6)', marginBottom: 8,
+            }}>Detalles</div>
+            <div style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: 28, fontStyle: 'italic', color: '#1B1815', marginBottom: 14,
+            }}>Notas de implementación.</div>
+            <ul style={{
+              fontFamily: "'Geist', system-ui", fontSize: 13.5, lineHeight: 1.7,
+              color: '#3a332c', paddingLeft: 18, margin: 0, maxWidth: 680,
+            }}>
+              <li><b>Emoji.</b> Tap al avatar abre picker (V3 muestra inline); botón <code>+</code> en la esquina deja claro que es editable.</li>
+              <li><b>Tipo de bloqueo.</b> 3 cards en V1/V3, segmented control en V2. Al elegir, se revelan campos extra debajo (no dibujados acá — ej. slider de minutos para "Tiempo diario", timeline semanal para "Calendario").</li>
+              <li><b>Apps.</b> Row con stack de íconos (hasta 4) + contador "+N" → abre el selector nativo del SO. Ahorra construir uno propio.</li>
+              <li><b>Filtros.</b> Apuestas y +18 con toggle directo y sublínea explicando qué bloquea cada uno.</li>
+              <li><b>Breaks.</b> Stepper − N + con pill buttons 32pt. Número central en serif italic para mantener identidad. Hint "5–10 min · máx 5 breaks" debajo.</li>
+            </ul>
+          </div>
+        </DesignCanvas>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

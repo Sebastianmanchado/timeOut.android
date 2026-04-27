@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>TIME OUT — Modos</title>
+  <meta name="viewport" content="width=1200"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    html, body { margin: 0; padding: 0; background: #f0eee9; }
+    body { font-family: 'Geist', -apple-system, system-ui, sans-serif; }
+  </style>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="tokens.jsx"></script>
+  <script type="text/babel" src="home.jsx"></script>
+  <script type="text/babel" src="modes.jsx"></script>
+
+  <script type="text/babel">
+    function App() {
+      return (
+        <DesignCanvas>
+          <div style={{ padding: '0 60px 60px', maxWidth: 900 }}>
+            <div style={{
+              fontFamily: "'Geist', system-ui", fontSize: 11, fontWeight: 500,
+              letterSpacing: 3, textTransform: 'uppercase',
+              color: 'rgba(60,50,40,0.6)', marginBottom: 8,
+            }}>Time · Out — Entrega 2 · Pantalla Modos</div>
+            <div style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: 52, lineHeight: 1.05, letterSpacing: -1,
+              color: '#1B1815', fontStyle: 'italic', marginBottom: 16,
+            }}>Seis rutinas,<br/>una constante.</div>
+            <div style={{
+              fontFamily: "'Geist', system-ui", fontSize: 14, lineHeight: 1.6,
+              color: 'rgba(60,50,40,0.75)', maxWidth: 640,
+            }}>
+              Tres variantes atacando la misma pregunta: <em>¿cómo navego entre mis modos
+              cuando ya tengo varios configurados?</em> Cada una prioriza algo distinto.
+              Mismo design system, misma data, mismos componentes base.
+            </div>
+          </div>
+
+          <DCSection
+            title="V1 — Lista con modo activo destacado"
+            subtitle="Jerarquía clara: lo que está pasando ahora ocupa el doble. FAB flotante para crear."
+          >
+            <DCArtboard label="V1 · Light" width={390} height={844} style={{ borderRadius: 52 }}>
+              <ModesV1 t={TOKENS.light} dark={false} />
+            </DCArtboard>
+            <DCArtboard label="V1 · Dark" width={390} height={844} style={{ borderRadius: 52 }}>
+              <ModesV1 t={TOKENS.dark} dark={true} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            title="V2 — Grid de cartas"
+            subtitle="Cada modo es una carta con emoji hero. Buscador arriba, crear como carta ancha al final."
+          >
+            <DCArtboard label="V2 · Light" width={390} height={844} style={{ borderRadius: 52 }}>
+              <ModesV2 t={TOKENS.light} dark={false} />
+            </DCArtboard>
+            <DCArtboard label="V2 · Dark" width={390} height={844} style={{ borderRadius: 52 }}>
+              <ModesV2 t={TOKENS.dark} dark={true} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            title="V3 — Agrupada por disparador"
+            subtitle="NFC / Horario / Manual como secciones editoriales. Densidad alta, tono de revista."
+          >
+            <DCArtboard label="V3 · Light" width={390} height={844} style={{ borderRadius: 52 }}>
+              <ModesV3 t={TOKENS.light} dark={false} />
+            </DCArtboard>
+            <DCArtboard label="V3 · Dark" width={390} height={844} style={{ borderRadius: 52 }}>
+              <ModesV3 t={TOKENS.dark} dark={true} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            title="V4 — Lista pura"
+            subtitle="Sólo listado, sin card de activo. El modo activo se señala con punto naranja en el avatar + label 'Activo'."
+          >
+            <DCArtboard label="V4 · Light" width={390} height={844} style={{ borderRadius: 52 }}>
+              <ModesV4 t={TOKENS.light} dark={false} />
+            </DCArtboard>
+            <DCArtboard label="V4 · Dark" width={390} height={844} style={{ borderRadius: 52 }}>
+              <ModesV4 t={TOKENS.dark} dark={true} />
+            </DCArtboard>
+          </DCSection>
+
+          <div style={{ padding: '0 60px 80px', maxWidth: 820 }}>
+            <div style={{
+              fontFamily: "'Geist', system-ui", fontSize: 11, fontWeight: 500,
+              letterSpacing: 3, textTransform: 'uppercase',
+              color: 'rgba(60,50,40,0.6)', marginBottom: 8,
+            }}>Notas por variante</div>
+            <div style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: 28, fontStyle: 'italic', color: '#1B1815', marginBottom: 14,
+            }}>Dónde brilla cada una.</div>
+            <ul style={{
+              fontFamily: "'Geist', system-ui", fontSize: 13.5, lineHeight: 1.7,
+              color: '#3a332c', paddingLeft: 18, margin: 0, maxWidth: 680,
+            }}>
+              <li><b>V1 · Lista.</b> La que usaría como default. El modo activo es gigante con timer en vivo y shortcut "Ver detalle" → vuela a Home. El resto es lista compacta con un solo chip de contexto (el trigger). Funciona bien incluso con 20+ modos.</li>
+              <li><b>V2 · Grid.</b> Más "app de lifestyle", menos utilitaria. El emoji protagoniza porque en este producto <em>el modo</em> es una identidad ("yo en modo gym"). Cards coloreadas por tinte de estado del banner — consistencia con Home. Escala peor después de 10 modos.</li>
+              <li><b>V3 · Por disparador.</b> Mental model explícito: <em>¿qué los dispara?</em>. Útil para power-users que quieren ver de un vistazo cuántos tags NFC tienen vs cuántos horarios. Los headers editoriales (serif italic + número mono) le dan peso de índice, no de lista.</li>
+            </ul>
+
+            <div style={{
+              marginTop: 32, padding: '20px 22px', borderRadius: 24,
+              background: '#FBF9F5', border: '1px solid rgba(60,48,32,0.08)',
+              maxWidth: 680,
+            }}>
+              <div style={{
+                fontFamily: "'Geist', system-ui", fontSize: 10.5, fontWeight: 600,
+                letterSpacing: 2.5, textTransform: 'uppercase',
+                color: '#C24E2D', marginBottom: 8,
+              }}>Pendiente — Entrega 3</div>
+              <div style={{
+                fontFamily: "'Geist', system-ui", fontSize: 13.5, lineHeight: 1.7,
+                color: '#3a332c',
+              }}>
+                Detalle de un modo (editar apps, trigger, bloqueo), flow de creación
+                con plantillas, estado vacío (0 modos), asociación de un tag NFC nuevo.
+                Decime cuál variante seguimos y armo el resto encima.
+              </div>
+            </div>
+          </div>
+        </DesignCanvas>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

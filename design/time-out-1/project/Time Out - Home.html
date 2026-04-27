@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>TIME OUT — Design System & Home</title>
+  <meta name="viewport" content="width=1200"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    html, body { margin: 0; padding: 0; background: #f0eee9; }
+    body { font-family: 'Geist', -apple-system, system-ui, sans-serif; }
+  </style>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="tokens.jsx"></script>
+  <script type="text/babel" src="home.jsx"></script>
+  <script type="text/babel" src="system.jsx"></script>
+
+  <script type="text/babel">
+    function App() {
+      return (
+        <DesignCanvas>
+          {/* Intro */}
+          <div style={{ padding: '0 60px 60px', maxWidth: 900 }}>
+            <div style={{
+              fontFamily: "'Geist', system-ui", fontSize: 11, fontWeight: 500,
+              letterSpacing: 3, textTransform: 'uppercase',
+              color: 'rgba(60,50,40,0.6)', marginBottom: 8,
+            }}>Time · Out — Entrega 1 · Design System + Home</div>
+            <div style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: 52, lineHeight: 1.05, letterSpacing: -1,
+              color: '#1B1815', fontStyle: 'italic', marginBottom: 16,
+            }}>Fricción física,<br/>pantalla silenciosa.</div>
+            <div style={{
+              fontFamily: "'Geist', system-ui", fontSize: 14, lineHeight: 1.6,
+              color: 'rgba(60,50,40,0.75)', maxWidth: 620,
+            }}>
+              Sistema visual propio inspirado en el brief: neutros cálidos, serif italic
+              para display, humanist sans para UI, esquinas muy redondeadas, sin gradientes
+              saturados. Dark mode tratado como par, no como afterthought. Todas las UI
+              acá son originales; ningún elemento replica una app existente.
+            </div>
+          </div>
+
+          <DCSection title="01 — Design system" subtitle="Tokens, tipografía y componentes base (light + dark)">
+            <DCArtboard label="System — Light">
+              <SystemCard dark={false} />
+            </DCArtboard>
+            <DCArtboard label="System — Dark">
+              <SystemCard dark={true} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection title="02 — Home · Light" subtitle="Los 4 estados del banner, en orden A → D">
+            <DCArtboard label="A · Inactivo" width={390} height={844} style={{ borderRadius: 52 }}>
+              <HomeScreen state="A" dark={false} />
+            </DCArtboard>
+            <DCArtboard label="B · Bloqueo Total" width={390} height={844} style={{ borderRadius: 52 }}>
+              <HomeScreen state="B" dark={false} />
+            </DCArtboard>
+            <DCArtboard label="C · Límite de Tiempo" width={390} height={844} style={{ borderRadius: 52 }}>
+              <HomeScreen state="C" dark={false} />
+            </DCArtboard>
+            <DCArtboard label="D · Calendario" width={390} height={844} style={{ borderRadius: 52 }}>
+              <HomeScreen state="D" dark={false} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection title="03 — Home · Dark" subtitle="Mismos 4 estados, dark mode first-class">
+            <DCArtboard label="A · Inactivo" width={390} height={844} style={{ borderRadius: 52 }}>
+              <HomeScreen state="A" dark={true} />
+            </DCArtboard>
+            <DCArtboard label="B · Bloqueo Total" width={390} height={844} style={{ borderRadius: 52 }}>
+              <HomeScreen state="B" dark={true} />
+            </DCArtboard>
+            <DCArtboard label="C · Límite de Tiempo" width={390} height={844} style={{ borderRadius: 52 }}>
+              <HomeScreen state="C" dark={true} />
+            </DCArtboard>
+            <DCArtboard label="D · Calendario" width={390} height={844} style={{ borderRadius: 52 }}>
+              <HomeScreen state="D" dark={true} />
+            </DCArtboard>
+          </DCSection>
+
+          {/* Notes */}
+          <div style={{ padding: '0 60px 80px', maxWidth: 820 }}>
+            <div style={{
+              fontFamily: "'Geist', system-ui", fontSize: 11, fontWeight: 500,
+              letterSpacing: 3, textTransform: 'uppercase',
+              color: 'rgba(60,50,40,0.6)', marginBottom: 8,
+            }}>Decisiones</div>
+            <div style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: 28, fontStyle: 'italic', color: '#1B1815', marginBottom: 14,
+            }}>Por qué así y no de otra forma.</div>
+            <ul style={{
+              fontFamily: "'Geist', system-ui", fontSize: 13.5, lineHeight: 1.7,
+              color: '#3a332c', paddingLeft: 18, margin: 0, maxWidth: 640,
+            }}>
+              <li><b>Paleta.</b> Base en papel cálido (<code>#F6F3EE</code>), no grey azulado. Acento terracota para acciones / presencia; sage para calendario/calma. Chroma bajo, high lightness delta.</li>
+              <li><b>Tipografía.</b> Instrument Serif italic para números hero y títulos editoriales. Geist para UI. Mono solo en timestamps y código.</li>
+              <li><b>Banner.</b> Cuatro composiciones distintas — no solo cambio de texto. El número es protagonista (serif enorme) en B y C. En D el número es la hora-objetivo y hay timeline. En A, el banner se siente vacío: círculos NFC dashed + CTA con dot pulsante.</li>
+              <li><b>Frenos de mano.</b> Viven fuera del banner, como chip constante. Tres puntos visualizan el saldo mensual sin apretar la jerarquía.</li>
+              <li><b>Tab bar.</b> Flotante, no full-bleed. Radio 28, fondo superficie, pill sobre el tab activo.</li>
+              <li><b>No incluido aún.</b> Iconos de modo custom (ahora son emoji), animaciones de transición entre estados, onboarding NFC, notif de "tag leído". Lo dejo para la Entrega 2.</li>
+            </ul>
+          </div>
+        </DesignCanvas>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

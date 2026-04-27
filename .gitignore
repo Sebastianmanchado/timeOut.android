@@ -1,0 +1,77 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+release/
+
+# Gradle files
+.gradle/
+build/
+
+# Local configuration file
+local.properties
+
+# Proguard
+proguard/
+
+# Log files
+*.log
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+*.ipr
+*.iws
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Keystore files
+*.jks
+*.keystore
+!debug.keystore
+
+# Google Services
+google-services.json
+
+# Android Profiling
+*.hprof
+
+# Kotlin
+.kotlin/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / env
+.env
+.env.local
+secrets.properties
+
+# Cross-platform spec (kept local only — contains secretKey).
+# iOS sister repo will have its own copy.
+SHARED_SPEC.md
+
+# Claude / IDE agent state
+.claude/
+
+# Design package working files (keep extracted, ignore raw archive)
+design/*.tar.gz
+design/*.bin
+
+# Wrapper jar (regenerated via `gradle wrapper`)
+# (commented out - typical Android projects DO commit it)
+# gradle/wrapper/gradle-wrapper.jar
